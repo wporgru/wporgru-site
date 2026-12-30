@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  paragraphs: string[];
+  points?: string[];
+}
+
+const { tagline, title, subtitle, paragraphs, points } = Astro.props;
+---
+
+<section class="bg-white py-16 dark:bg-slate-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-start gap-10 lg:grid-cols-2">
+      <div>
+        {tagline && <p class="text-sm font-semibold tracking-wide text-primary uppercase">{tagline}</p>}
+        {title && <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">{title}</h2>}
+        {subtitle && <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">{subtitle}</p>}
+        <div class="mt-6 space-y-4 text-gray-600 dark:text-gray-300">
+          {paragraphs.map((text) => <p>{text}</p>)}
+        </div>
+      </div>
+      {
+        points && points.length > 0 && (
+          <ul class="space-y-3 rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-slate-950/60">
+            {points.map((point) => (
+              <li class="flex items-start gap-3 text-gray-700 dark:text-gray-200">
+                <Icon name="tabler:circle-check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,275 +1,177 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Prices from '~/components/widgets/Pricing.astro';
 import Comparison from '~/components/widgets/Comparison.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
+import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
-import Features3 from '~/components/widgets/Features3.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import Tariffs from '~/components/site/Tariffs.astro';
+import { SITE } from '~/data/site';
 
 const metadata = {
-  title: 'Pricing',
+  title: 'Цены на сайты — тарифы и что входит',
   description:
-    'Pricing page demo built with AstroWind: tiered plans, feature comparison, steps and FAQs styled with Tailwind CSS.',
+    'Тарифы wporgru: Старт — 29 900 ₽, Бизнес — 59 900 ₽, Магазин и интеграции — от 99 900 ₽. Обслуживание и правки через ИИ-агента в Telegram — от 2 900 ₽/мес, первый месяц бесплатно.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
   <HeroText
-    tagline="Pricing"
-    title="Stellar Pricing for Every Journey"
-    subtitle="Choose the perfect plan that aligns with your cosmic goals."
+    badge="Прозрачные цены"
+    tagline="Цены"
+    title="Сколько стоит сайт с ИИ-агентом"
+    subtitle="Три тарифа на разработку и понятное обслуживание. Цена фиксируется до старта работ, скрытых платежей нет."
+    callToAction={{ variant: 'primary', text: 'Обсудить проект', href: '/contact', icon: 'tabler:message-circle' }}
+    callToAction2={{ text: 'Готовые сайты', href: '/shop' }}
   />
 
-  <!-- Pricing Widget ******************* -->
-
-  <Prices
-    title="Our prices"
-    subtitle="Only pay for what you need"
-    prices={[
-      {
-        title: 'basic',
-        subtitle: 'Optimal choice for personal use',
-        price: { monthly: 29, yearly: 290 },
-        period: { monthly: 'per month', yearly: 'per year' },
-        items: [
-          {
-            description: 'Etiam in libero, et volutpat',
-          },
-          {
-            description: 'Aenean ac nunc dolor tristique',
-          },
-          {
-            description: 'Cras scelerisque accumsan lib',
-          },
-          {
-            description: 'In hac habitasse',
-          },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '#',
-        },
-      },
-      {
-        title: 'standard',
-        subtitle: 'Optimal choice for small teams',
-        price: { monthly: 69, yearly: 690 },
-        period: { monthly: 'per month', yearly: 'per year' },
-        note: 'Two months free on the yearly plan',
-        highlight: true,
-        items: [
-          {
-            description: 'Proin vel laoreet',
-          },
-          {
-            description: 'Ut efficitur habitasse egestas',
-          },
-          {
-            description: 'Volutpat hac curabitur',
-          },
-          {
-            description: 'Pellentesque blandit ut nibh',
-          },
-          {
-            description: 'Donec fringilla sem',
-          },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '#',
-        },
-        hasRibbon: true,
-        ribbonTitle: 'popular',
-      },
-      {
-        title: 'premium',
-        subtitle: 'Optimal choice for companies',
-        price: { monthly: 199, yearly: 1990 },
-        period: { monthly: 'per month', yearly: 'per year' },
-        items: [
-          {
-            description: 'Curabitur suscipit risus',
-          },
-          {
-            description: 'Aliquam habitasse malesuada',
-          },
-          {
-            description: 'Suspendisse sit amet blandit',
-          },
-          {
-            description: 'Suspendisse auctor blandit dui',
-          },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '#',
-        },
-      },
-    ]}
+  <Tariffs
+    id="plans"
+    tagline="Тарифы"
+    title="Выберите тариф"
+    subtitle="Все тарифы включают ИИ-агента в Telegram, подключение домена и первый месяц обслуживания бесплатно."
   />
-
-  <!-- Comparison Widget ************ -->
 
   <Comparison
     id="compare"
-    tagline="Compare plans"
-    title="Everything in each plan"
-    subtitle="The full feature matrix. Highlighted column: the plan most teams pick."
-    firstColumnLabel="Features"
+    tagline="Сравнение"
+    title="Что входит в каждый тариф"
+    subtitle="Подробная матрица возможностей. Выделенная колонка — тариф, который выбирают чаще всего."
+    firstColumnLabel="Возможность"
     columns={[
-      { title: 'Basic', subtitle: '$29 / month', callToAction: { text: 'Get started', href: '/contact' } },
-      {
-        title: 'Standard',
-        subtitle: '$69 / month',
-        highlight: true,
-        callToAction: { text: 'Get started', href: '/contact' },
-      },
-      { title: 'Premium', subtitle: '$199 / month', callToAction: { text: 'Talk to us', href: '/contact' } },
+      { title: 'Старт', subtitle: '29 900 ₽', callToAction: { text: 'Выбрать', href: '/contact' } },
+      { title: 'Бизнес', subtitle: '59 900 ₽', highlight: true, callToAction: { text: 'Выбрать', href: '/contact' } },
+      { title: 'Магазин', subtitle: 'от 99 900 ₽', callToAction: { text: 'Обсудить', href: '/contact' } },
     ]}
     rows={[
-      { group: 'Core', label: 'Pages', values: ['Unlimited', 'Unlimited', 'Unlimited'] },
-      { group: 'Core', label: 'Projects', values: ['1', '5', 'Unlimited'] },
-      { group: 'Core', label: 'Team members', values: ['1', '5', '25'] },
-      { group: 'Core', label: 'Custom domain', values: [true, true, true] },
-      { group: 'Support', label: 'Email support', values: [true, true, true] },
-      {
-        group: 'Support',
-        label: 'Priority support',
-        description: 'Response within one business day',
-        values: [false, true, true],
-      },
-      { group: 'Support', label: 'Dedicated manager', values: [false, false, true] },
-      { group: 'Extras', label: 'Analytics dashboard', values: [false, true, true] },
-      { group: 'Extras', label: 'Single sign-on (SSO)', values: [false, false, true] },
-      { group: 'Extras', label: 'Audit log', values: [false, false, '90 days'] },
+      { group: 'Сайт', label: 'Объём', values: ['Лендинг до 6 блоков или визитка', 'До 10 страниц', 'Каталог и страницы'] },
+      { group: 'Сайт', label: 'Блог и статьи', values: [false, true, true] },
+      { group: 'Сайт', label: 'Адаптация дизайна под бренд', values: ['Базовая', 'Индивидуальная', 'Индивидуальная'] },
+      { group: 'Функции', label: 'Форма заявки в Telegram', values: [true, true, true] },
+      { group: 'Функции', label: 'ИИ-агент для правок', values: [true, true, true] },
+      { group: 'Функции', label: 'Каталог и корзина', values: [false, false, true] },
+      { group: 'Функции', label: 'Онлайн-оплата', values: [false, false, true] },
+      { group: 'Функции', label: 'Интеграции с CRM и складом', values: [false, false, true] },
+      { group: 'SEO и скорость', label: 'Заголовки, метатеги, sitemap, robots', values: [true, true, true] },
+      { group: 'SEO и скорость', label: 'Расширенная SEO-разметка', values: [false, true, true] },
+      { group: 'SEO и скорость', label: 'Перенос данных со старого сайта', values: [false, false, true] },
+      { group: 'Запуск и поддержка', label: 'Срок запуска', values: ['3–5 рабочих дней', '7–10 рабочих дней', 'от 14 рабочих дней'] },
+      { group: 'Запуск и поддержка', label: 'Обслуживание и правки', values: ['2 900 ₽/мес', '5 900 ₽/мес', 'от 7 900 ₽/мес'] },
+      { group: 'Запуск и поддержка', label: 'Первый месяц обслуживания бесплатно', values: [true, true, true] },
+      { group: 'Запуск и поддержка', label: 'Приоритетная поддержка', values: [false, true, true] },
     ]}
   />
 
-  <!-- Features3 Widget ************** -->
-
-  <Features3
-    title="Price-related features"
-    subtitle="Discover the advantages of choosing our plans"
-    columns={2}
+  <Features
+    id="support"
+    tagline="Обслуживание"
+    title="Что входит в ежемесячную поддержку"
+    subtitle="Сайт остаётся живым и актуальным: вы меняете контент, мы следим за тем, чтобы всё работало."
     items={[
       {
-        title: 'Tiered Pricing Plans',
-        description: 'Choose from a range of pricing plans designed to accommodate different budgets and requirements.',
-        icon: 'tabler:stairs',
+        icon: 'tabler:brand-telegram',
+        title: 'Правки через Telegram-бота',
+        description: 'Тексты, цены, акции, фотографии, новые услуги и статьи — без доплат и ожидания разработчика.',
       },
       {
-        title: 'Transparent Pricing',
-        description: 'Clearly displayed pricing details for each plan, with no hidden costs or unexpected charges.',
-        icon: 'tabler:flip-vertical',
+        icon: 'tabler:eye',
+        title: 'Предпросмотр каждой правки',
+        description: 'Изменения сначала появляются на временной ссылке и выходят на сайт только после вашего одобрения.',
       },
       {
-        title: 'Secure Payment Methods',
-        description: 'Secure payment gateways to protect your financial information during transactions.',
-        icon: 'tabler:shield-lock',
+        icon: 'tabler:activity',
+        title: 'Мониторинг доступности',
+        description: 'Следим за работоспособностью сайта и оперативно реагируем на сбои.',
       },
       {
-        title: 'Instant Access',
-        description: `Immediate access to your chosen plan's features and templates upon subscription.`,
-        icon: 'tabler:accessible',
+        icon: 'tabler:database',
+        title: 'Резервные копии и откат',
+        description: 'История изменений хранится целиком: любую версию сайта можно вернуть.',
       },
       {
-        title: 'Upgrade Value',
-        description: 'Upgrade to higher-tier plans to unlock more features and benefits for an enhanced experience.',
-        icon: 'tabler:chevrons-up',
+        icon: 'tabler:refresh',
+        title: 'Обновления и безопасность',
+        description: 'Следим за обновлениями платформы и зависимостей, чтобы сайт оставался быстрым и защищённым.',
       },
       {
-        title: '24H support',
-        description: 'Questions answered via live chat, email or phone, every calendar day.',
-        icon: 'tabler:headset',
+        icon: 'tabler:messages',
+        title: 'Консультации по контенту',
+        description: 'Подскажем, какие блоки и тексты усилить, чтобы сайт приносил больше заявок.',
       },
     ]}
-    classes={{ container: 'max-w-5xl' }}
   />
-
-  <!-- Steps Widget ****************** -->
 
   <Steps
-    title="A guided journey from plans to creativity"
-    tagline="simplified process"
-    isReversed={true}
+    id="start"
+    tagline="Начало работы"
+    title="Как начать"
+    subtitle="От первого сообщения до запуска — от трёх дней. Оплата после согласования задачи."
     items={[
       {
-        title: 'Pick a plan',
-        description: 'Compare the three plans and choose the one that fits your project.',
-        icon: 'tabler:number-1',
+        icon: 'tabler:message-circle',
+        title: 'Пишете нам',
+        description: 'В Telegram или через форму на сайте: рассказываете о задаче и сроках.',
       },
       {
-        title: 'Create your account',
-        description: 'Sign up or log in. It takes a minute and you only do it once.',
-        icon: 'tabler:number-2',
+        icon: 'tabler:file-check',
+        title: 'Согласуем смету',
+        description: 'Фиксируем тариф, состав работ и сроки. При необходимости подписываем договор.',
       },
       {
-        title: 'Pay securely',
-        description: 'Enter your payment details, review the order and confirm.',
-        icon: 'tabler:number-3',
+        icon: 'tabler:credit-card',
+        title: 'Оплата',
+        description: 'Выставляем счёт или ссылку на оплату. Для ИП и ООО — безнал с закрывающими документами.',
       },
       {
-        title: 'Download and build',
-        description: 'Get the template and start editing right away.',
-        icon: 'tabler:number-4',
+        icon: 'tabler:rocket',
+        title: 'Запуск',
+        description: 'Собираем, показываем на предпросмотре, публикуем на вашем домене и подключаем бота.',
       },
     ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1536816579748-4ecb3f03d72a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80',
-      alt: 'Steps image',
-    }}
   />
-
-  <!-- FAQs Widget ******************* -->
 
   <FAQs
-    title="Pricing FAQs"
-    subtitle="Choosing the right plan is important, and we're here to answer your questions. If you have queries about our pricing options, you're in the right place."
-    columns={1}
+    id="faq"
+    tagline="Вопросы"
+    title="Вопросы о ценах и оплате"
     items={[
       {
-        title: 'Do the plans come with customer support?',
+        title: 'Можно ли сэкономить на тарифе?',
         description:
-          'Absolutely, all plans include access to our dedicated customer support to assist you with any queries or concerns.',
+          'Если задача проще, чем кажется, — честно скажем и предложим тариф «Старт». Если наоборот, нужен магазин или интеграции, предложим «Магазин и интеграции» с точной оценкой.',
       },
       {
-        title: 'Is there a trial period for the different plans?',
+        title: 'Что входит в стоимость сайта?',
         description:
-          "Unfortunately, we don't offer trial periods for the plans. However, you can check out our demo section to preview the quality of our templates.",
+          'Структура, тексты и дизайн, вёрстка, адаптация под мобильные, SEO-база, подключение домена и HTTPS, настройка форм в Telegram, подключение ИИ-агента и первый месяц обслуживания.',
       },
       {
-        title: 'Can I switch between plans?',
-        description:
-          'Certainly! You can easily upgrade or downgrade your plan, at any time, to find the one that best suits your evolving requirements.',
+        title: 'Нужно ли платить за обслуживание сразу?',
+        description: 'Нет, первый месяц бесплатно. Дальше — по выбранному тарифу: 2 900, 5 900 или от 7 900 ₽ в месяц.',
       },
       {
-        title: 'What payment methods do you accept?',
+        title: 'Можно ли отказаться от обслуживания?',
         description:
-          'We accept major credit cards and online payment methods to ensure a convenient and secure transaction process.',
+          'Да, в любой момент. Сайт остаётся у вас: исходный код в вашем репозитории, домен ваш. Можно продолжать вести самим или передать другому подрядчику.',
       },
       {
-        title: 'Are there any hidden fees beyond the displayed cost?',
-        description:
-          'No, the subscription cost covers all the features and templates listed under each plan. There are no hidden fees or extra charges.',
+        title: 'Есть ли рассрочка?',
+        description: 'Для крупных проектов — магазин и интеграции — возможна оплата по этапам. Обсудите это с менеджером.',
+      },
+      {
+        title: 'Как оплатить?',
+        description: 'После согласования задачи выставляем счёт или ссылку на оплату. Для ИП и ООО работаем по договору и безналу.',
       },
     ]}
   />
 
-  <!-- CallToAction Widget *********** -->
-
   <CallToAction
-    title="Ready to boost your projects?"
-    subtitle="Join our community of satisfied customers who have transformed their work with our templates."
+    title="Не знаете, какой тариф выбрать?"
+    subtitle="Напишите в Telegram — зададим пару вопросов и честно скажем, какой формат вам подходит."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Get started now',
-        href: '/',
-      },
+      { variant: 'primary', text: 'Написать в Telegram', href: SITE.telegram, target: '_blank', icon: 'tabler:brand-telegram' },
+      { text: 'Оставить заявку', href: '/contact' },
     ]}
   />
 </Layout>

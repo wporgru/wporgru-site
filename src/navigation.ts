@@ -3,166 +3,118 @@ import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: 'Homes',
+      text: 'Демо',
       links: [
         {
-          text: 'SaaS',
-          href: getPermalink('/homes/saas'),
+          text: 'Все демо',
+          href: getPermalink('/demos'),
         },
         {
-          text: 'Startup',
-          href: getPermalink('/homes/startup'),
+          text: 'SaaS-сервис',
+          href: getPermalink('/demos/saas'),
         },
         {
-          text: 'Mobile App',
-          href: getPermalink('/homes/mobile-app'),
+          text: 'Стартап',
+          href: getPermalink('/demos/startup'),
         },
         {
-          text: 'Personal',
-          href: getPermalink('/homes/personal'),
+          text: 'Мобильное приложение',
+          href: getPermalink('/demos/mobile-app'),
+        },
+        {
+          text: 'Личный сайт эксперта',
+          href: getPermalink('/demos/personal'),
+        },
+        {
+          text: 'Лендинг',
+          href: getPermalink('/demos/landing'),
         },
       ],
     },
     {
-      text: 'Pages',
-      links: [
-        {
-          text: 'Features (Anchor Link)',
-          href: getPermalink('/#features'),
-        },
-        {
-          text: 'Services',
-          href: getPermalink('/services'),
-        },
-        {
-          text: 'Pricing',
-          href: getPermalink('/pricing'),
-        },
-        {
-          text: 'About us',
-          href: getPermalink('/about'),
-        },
-        {
-          text: 'Contact',
-          href: getPermalink('/contact'),
-        },
-        {
-          text: 'Terms',
-          href: getPermalink('/terms'),
-        },
-        {
-          text: 'Privacy policy',
-          href: getPermalink('/privacy'),
-        },
-      ],
+      text: 'Услуги',
+      href: getPermalink('/services'),
     },
     {
-      text: 'Landing',
-      links: [
-        {
-          text: 'Lead Generation',
-          href: getPermalink('/landing/lead-generation'),
-        },
-        {
-          text: 'Long-form Sales',
-          href: getPermalink('/landing/sales'),
-        },
-        {
-          text: 'Click-Through',
-          href: getPermalink('/landing/click-through'),
-        },
-        {
-          text: 'Product Details (or Services)',
-          href: getPermalink('/landing/product'),
-        },
-        {
-          text: 'Coming Soon or Pre-Launch',
-          href: getPermalink('/landing/pre-launch'),
-        },
-        {
-          text: 'Subscription',
-          href: getPermalink('/landing/subscription'),
-        },
-      ],
+      text: 'Цены',
+      href: getPermalink('/pricing'),
     },
     {
-      text: 'Blog',
-      links: [
-        {
-          text: 'Blog List',
-          href: getBlogPermalink(),
-        },
-        {
-          text: 'Article',
-          href: getPermalink('get-started-website-with-astro-tailwind-css', 'post'),
-        },
-        {
-          text: 'Article (with MDX)',
-          href: getPermalink('markdown-elements-demo-post', 'post'),
-        },
-        {
-          text: 'Category Page',
-          href: getPermalink('tutorials', 'category'),
-        },
-        {
-          text: 'Tag Page',
-          href: getPermalink('astro', 'tag'),
-        },
-      ],
+      text: 'Готовые сайты',
+      href: getPermalink('/shop'),
+    },
+    {
+      text: 'Блог',
+      href: getBlogPermalink(),
+    },
+    {
+      text: 'О нас',
+      href: getPermalink('/about'),
+    },
+    {
+      text: 'Контакты',
+      href: getPermalink('/contact'),
     },
   ],
-  actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],
+  actions: [
+    {
+      text: 'Написать в Telegram',
+      href: 'https://t.me/wporgru_bot',
+      target: '_blank',
+      icon: 'tabler:brand-telegram',
+    },
+  ],
 };
 
 export const footerData = {
   links: [
     {
-      title: 'Product',
+      title: 'Услуги',
       links: [
-        { text: 'Features', href: getPermalink('/#features') },
-        { text: 'Pricing', href: getPermalink('/pricing') },
-        { text: 'Services', href: getPermalink('/services') },
-        { text: 'Blog', href: getBlogPermalink() },
+        { text: 'Что мы делаем', href: getPermalink('/services') },
+        { text: 'Цены и тарифы', href: getPermalink('/pricing') },
+        { text: 'Готовые сайты', href: getPermalink('/shop') },
+        { text: 'Все демо', href: getPermalink('/demos') },
       ],
     },
     {
-      title: 'Demos',
+      title: 'Форматы сайтов',
       links: [
-        { text: 'SaaS', href: getPermalink('/homes/saas') },
-        { text: 'Startup', href: getPermalink('/homes/startup') },
-        { text: 'Mobile App', href: getPermalink('/homes/mobile-app') },
-        { text: 'Personal', href: getPermalink('/homes/personal') },
-        { text: 'Landing pages', href: getPermalink('/landing/lead-generation') },
+        { text: 'SaaS-сервис', href: getPermalink('/demos/saas') },
+        { text: 'Стартап', href: getPermalink('/demos/startup') },
+        { text: 'Мобильное приложение', href: getPermalink('/demos/mobile-app') },
+        { text: 'Личный сайт эксперта', href: getPermalink('/demos/personal') },
+        { text: 'Лендинг', href: getPermalink('/demos/landing') },
       ],
     },
     {
-      title: 'Resources',
+      title: 'Популярные ниши',
       links: [
-        { text: 'Documentation', href: 'https://github.com/arthelokyo/astrowind#readme' },
-        { text: 'Skills for AI agents', href: 'https://github.com/arthelokyo/astrowind/tree/main/.agents/skills' },
-        { text: 'Releases', href: 'https://github.com/arthelokyo/astrowind/releases' },
-        { text: 'Discussions', href: 'https://github.com/arthelokyo/astrowind/discussions' },
+        { text: 'Юридические услуги для бизнеса', href: getPermalink('/demos/yurist-biznes') },
+        { text: 'Ремонт квартир', href: getPermalink('/demos/remont-kvartir') },
+        { text: 'Клининговая компания', href: getPermalink('/demos/klining') },
+        { text: 'Автосервис', href: getPermalink('/demos/avtoservis') },
+        { text: 'База отдыха', href: getPermalink('/demos/baza-otdyha') },
       ],
     },
     {
-      title: 'Company',
+      title: 'Компания',
       links: [
-        { text: 'About', href: getPermalink('/about') },
-        { text: 'Contact', href: getPermalink('/contact') },
-        { text: 'Report an issue', href: 'https://github.com/arthelokyo/astrowind/issues' },
-        { text: 'License', href: 'https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md' },
+        { text: 'О нас', href: getPermalink('/about') },
+        { text: 'Контакты', href: getPermalink('/contact') },
+        { text: 'Блог', href: getBlogPermalink() },
+        { text: 'Карта сайта', href: getPermalink('/sitemap-index.xml') },
       ],
     },
   ],
   secondaryLinks: [
-    { text: 'Terms', href: getPermalink('/terms') },
-    { text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: 'Пользовательское соглашение', href: getPermalink('/terms') },
+    { text: 'Политика конфиденциальности', href: getPermalink('/privacy') },
   ],
   socialLinks: [
+    { ariaLabel: 'Telegram', icon: 'tabler:brand-telegram', href: 'https://t.me/wporgru_bot' },
+    { ariaLabel: 'GitHub', icon: 'tabler:brand-github', href: 'https://github.com/wporgru/wporgru-site' },
     { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-    { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/arthelokyo/astrowind' },
   ],
-  footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://arthelokyo.com"> Arthelokyo</a> · All rights reserved.
-  `,
+  footNote: `© 2026 wporgru. Сайты, которые правятся в Telegram.`,
 };

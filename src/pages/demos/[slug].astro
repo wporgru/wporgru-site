@@ -1,0 +1,32 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import DemoHero from '~/components/demo/DemoHero.astro';
+import DemoSections from '~/components/demo/DemoSections.astro';
+import DemoFinalCta from '~/components/demo/DemoFinalCta.astro';
+import { demos } from '~/data/demos';
+import type { Demo } from '~/data/demos/types';
+
+export function getStaticPaths() {
+  return demos.map((demo) => ({ params: { slug: demo.slug }, props: { demo } }));
+}
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+
+const metadata = {
+  title: demo.seoTitle,
+  description: demo.seoDescription,
+  openGraph: { type: 'website' },
+};
+---
+
+<PageLayout metadata={metadata}>
+  <div style={`--aw-color-primary: rgb(${demo.accent}); --aw-color-secondary: rgb(${demo.accent});`}>
+    <DemoHero demo={demo} />
+    <DemoSections sections={demo.sections} />
+    <DemoFinalCta demo={demo} />
+  </div>
+</PageLayout>

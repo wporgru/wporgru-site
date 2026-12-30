@@ -1,0 +1,193 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { NICHES, FORMAT_DEMOS, SITE } from '~/data/site';
+import { demos, getDemo } from '~/data/demos';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Демо-сайты для бизнеса — 20 примеров',
+  description:
+    'Каталог демо-сайтов: 15 отраслевых примеров (юристы, ремонт, клининг, авто, отдых, бухгалтерия) и 5 форматов (SaaS, стартап, приложение, личный сайт, лендинг).',
+  openGraph: { type: 'website' },
+};
+
+const industryCount = demos.filter((d) => d.category === 'industry').length;
+const formatCount = demos.filter((d) => d.category === 'format').length;
+const nicheBlocks = NICHES.map((niche) => ({
+  ...niche,
+  items: niche.demos.map((slug) => getDemo(slug)).filter((d): d is NonNullable<typeof d> => Boolean(d)),
+}));
+const formatItems = FORMAT_DEMOS.map((f) => getDemo(f.slug)).filter((d): d is NonNullable<typeof d> => Boolean(d));
+---
+
+<PageLayout metadata={metadata}>
+  <section class="relative overflow-hidden border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-slate-950">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_80%_0%,rgba(37,99,235,0.16),transparent_65%)]"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <p class="text-sm font-semibold tracking-wide text-primary uppercase">Каталог демо</p>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
+        {demos.length} демо-сайтов: выберите нишу или формат
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        {industryCount} отраслевых примеров для разных сфер бизнеса и {formatCount} формата: SaaS, стартап, мобильное
+        приложение, личный сайт эксперта и лендинг. Любой из них мы адаптируем под ваш бизнес — или продадим готовым.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="#industry"
+          class="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+        >
+          <Icon name="tabler:building-store" class="h-5 w-5" />
+          Отраслевые демо
+        </a>
+        <a
+          href="#formats"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-slate-900 dark:text-gray-200"
+        >
+          <Icon name="tabler:layout" class="h-5 w-5" />
+          Форматы сайтов
+        </a>
+        <a
+          href={getPermalink('/shop')}
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-slate-900 dark:text-gray-200"
+        >
+          <Icon name="tabler:shopping-cart" class="h-5 w-5" />
+          Купить готовый сайт
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="industry" class="scroll-mt-24 bg-white py-16 dark:bg-slate-900">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-semibold tracking-wide text-primary uppercase">Отраслевые демо</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          12 ниш — {industryCount} готовых примеров
+        </h2>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+          В каждой нише — свой набор блоков, цен и сценариев. Для юридических услуг сделали четыре разных сайта под
+          разные направления.
+        </p>
+      </div>
+
+      <div class="mt-12 space-y-12">
+        {
+          nicheBlocks.map((niche) => (
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon name={niche.icon} class="h-5 w-5" />
+                </span>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">{niche.title}</h3>
+                <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600 dark:bg-slate-800 dark:text-gray-300">
+                  {niche.items.length} {niche.items.length === 1 ? 'демо' : 'демо'}
+                </span>
+              </div>
+              {niche.note && <p class="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-400">{niche.note}</p>}
+
+              <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {niche.items.map((demo) => (
+                  <a
+                    href={getPermalink(`/demos/${demo.slug}`)}
+                    class="group flex flex-col rounded-2xl border border-gray-200 bg-gray-50 p-5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md dark:border-gray-800 dark:bg-slate-950/60"
+                  >
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl"
+                        style={`background: rgb(${demo.accent} / 0.12); color: rgb(${demo.accent});`}
+                      >
+                        <Icon name={demo.icon} class="h-5 w-5" />
+                      </span>
+                      <span class="text-xs font-medium text-gray-500 dark:text-gray-400">{demo.group}</span>
+                    </div>
+                    <div class="mt-4 text-base font-semibold text-gray-900 group-hover:text-primary dark:text-white">
+                      {demo.cardTitle ?? demo.name}
+                    </div>
+                    <p class="mt-2 line-clamp-3 text-sm text-gray-600 dark:text-gray-400">{demo.summary}</p>
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                      Смотреть демо
+                      <Icon name="tabler:arrow-right" class="h-4 w-4 transition group-hover:translate-x-0.5" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" class="scroll-mt-24 border-t border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-slate-950">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-semibold tracking-wide text-primary uppercase">Форматы сайтов</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          5 форматов, адаптированных под Россию
+        </h2>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+          SaaS-сервис, стартап, мобильное приложение, личный сайт эксперта и лендинг — те же типы страниц, что были в
+          шаблоне, но с российскими реалиями: рубли, СБП, Telegram, отечественные сервисы.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          formatItems.map((demo) => (
+            <a
+              href={getPermalink(`/demos/${demo.slug}`)}
+              class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md dark:border-gray-800 dark:bg-slate-900"
+            >
+              <span
+                class="inline-flex h-11 w-11 items-center justify-center rounded-xl"
+                style={`background: rgb(${demo.accent} / 0.12); color: rgb(${demo.accent});`}
+              >
+                <Icon name={demo.icon} class="h-6 w-6" />
+              </span>
+              <h3 class="mt-4 text-lg font-semibold text-gray-900 group-hover:text-primary dark:text-white">
+                {demo.cardTitle ?? demo.name}
+              </h3>
+              <p class="mt-2 flex-1 text-sm text-gray-600 dark:text-gray-400">{demo.summary}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Открыть демо
+                <Icon name="tabler:arrow-right" class="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 dark:bg-slate-900">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Понравился какой-то пример?
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        Напишите, какой сайт взять за основу, — адаптируем под ваш бизнес, подключим домен и настроим ИИ-агента для правок
+        в Telegram.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a
+          href={getPermalink('/contact')}
+          class="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+        >
+          <Icon name="tabler:message-circle" class="h-5 w-5" />
+          Обсудить проект
+        </a>
+        <a
+          href={SITE.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-slate-900 dark:text-gray-200"
+        >
+          <Icon name="tabler:brand-telegram" class="h-5 w-5" />
+          Написать в Telegram
+        </a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

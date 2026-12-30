@@ -43,7 +43,7 @@ export default defineConfig({
       cssVariable: '--font-inter',
       weights: ['100 900'],
       styles: ['normal'],
-      subsets: ['latin'],
+      subsets: ['latin', 'cyrillic'],
       fallbacks: ['sans-serif'],
     },
   ],

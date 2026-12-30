@@ -59,7 +59,7 @@ const hasActions = columns.some((c) => c.callToAction);
                 {colSubtitle && <span class="block text-sm font-normal text-muted">{colSubtitle}</span>}
                 {mode === 'versus' && highlight && (
                   <span class="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
-                    Recommended
+                    Рекомендуем
                   </span>
                 )}
               </th>
@@ -96,13 +96,13 @@ const hasActions = columns.some((c) => c.callToAction);
                           <Icon
                             name="tabler:circle-check-filled"
                             class="mx-auto h-6 w-6 text-primary"
-                            aria-label="Included"
+                            aria-label="Есть"
                           />
                         ) : value === false || value === undefined || value === '' ? (
                           <Icon
                             name="tabler:minus"
                             class="mx-auto h-5 w-5 text-gray-300 dark:text-slate-600"
-                            aria-label="Not included"
+                            aria-label="Нет"
                           />
                         ) : (
                           <span class="text-default">{value}</span>

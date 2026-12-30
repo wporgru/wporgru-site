@@ -1,0 +1,129 @@
+---
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import DemoServices from './DemoServices.astro';
+import DemoCases from './DemoCases.astro';
+import DemoText from './DemoText.astro';
+import type { DemoSection } from '~/data/demos/types';
+
+interface Props {
+  sections: DemoSection[];
+}
+
+const { sections } = Astro.props;
+const cleanPeriod = (period?: string) => (period ? period.replace(/^₽\s*/, '') : 'разово');
+---
+
+{
+  sections.map((s) => {
+    if (s.type === 'features') {
+      return (
+        <Features
+          tagline={s.tagline}
+          title={s.title}
+          subtitle={s.subtitle}
+          columns={s.columns ?? 3}
+          items={s.items.map((i) => ({
+            title: i.title,
+            description: i.description,
+            icon: i.icon ?? 'tabler:check',
+          }))}
+        />
+      );
+    }
+
+    if (s.type === 'services') {
+      return <DemoServices tagline={s.tagline} title={s.title} subtitle={s.subtitle} items={s.items} />;
+    }
+
+    if (s.type === 'steps') {
+      return (
+        <Steps
+          tagline={s.tagline}
+          title={s.title}
+          subtitle={s.subtitle}
+          items={s.items.map((i) => ({
+            title: i.title,
+            description: i.description,
+            icon: i.icon ?? 'tabler:circle-check',
+          }))}
+        />
+      );
+    }
+
+    if (s.type === 'stats') {
+      return <Stats stats={s.items.map((i) => ({ amount: i.amount, title: i.title, icon: i.icon }))} />;
+    }
+
+    if (s.type === 'pricing') {
+      return (
+        <Pricing
+          tagline={s.tagline}
+          title={s.title}
+          subtitle={s.subtitle}
+          currency="₽"
+          currencyAfter
+          prices={s.plans.map((p) => ({
+            title: p.title,
+            subtitle: p.subtitle,
+            price: p.price,
+            period: cleanPeriod(p.period),
+            note: p.note,
+            items: p.items.map((t) => ({ title: t })),
+            highlight: p.highlight,
+            hasRibbon: Boolean(p.ribbonTitle),
+            ribbonTitle: p.ribbonTitle,
+            callToAction: {
+              text: p.actionText ?? 'Оставить заявку',
+              href: '#contact',
+              variant: p.highlight ? 'primary' : 'secondary',
+            },
+          }))}
+        />
+      );
+    }
+
+    if (s.type === 'testimonials') {
+      return (
+        <Testimonials
+          tagline={s.tagline}
+          title={s.title}
+          subtitle={s.subtitle}
+          testimonials={s.items.map((t) => ({
+            testimonial: t.text,
+            name: t.name,
+            job: t.job,
+            rating: t.rating ?? 5,
+          }))}
+        />
+      );
+    }
+
+    if (s.type === 'faq') {
+      return (
+        <FAQs
+          tagline={s.tagline}
+          title={s.title}
+          subtitle={s.subtitle}
+          collapsible={true}
+          defaultOpen={0}
+          items={s.items.map((f) => ({ title: f.question, description: f.answer }))}
+        />
+      );
+    }
+
+    if (s.type === 'cases') {
+      return <DemoCases tagline={s.tagline} title={s.title} subtitle={s.subtitle} items={s.items} />;
+    }
+
+    if (s.type === 'text') {
+      return <DemoText tagline={s.tagline} title={s.title} subtitle={s.subtitle} paragraphs={s.paragraphs} points={s.points} />;
+    }
+
+    return null;
+  })
+}

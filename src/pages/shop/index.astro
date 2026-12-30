@@ -1,0 +1,192 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ShopCard from '~/components/shop/ShopCard.astro';
+import CartWidget from '~/components/shop/CartWidget.astro';
+import { SHOP_GROUPS, SHOP_ITEMS } from '~/data/shop';
+import { SITE } from '~/data/site';
+
+const metadata = {
+  title: 'Готовые сайты — купить и запустить за 2–3 дня',
+  description:
+    'Каталог готовых сайтов для бизнеса: юридические услуги, ремонт, клининг, автосервис, отдых, глэмпинг и другие ниши. Цены от 29 900 ₽, адаптация под ваш бизнес и ИИ-агент в Telegram включены.',
+};
+
+const minPrice = Math.min(...SHOP_ITEMS.map((item) => item.price));
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    badge="Мини-магазин готовых сайтов"
+    tagline="Магазин"
+    title="Готовые сайты: купите и запустите за 2–3 дня"
+    subtitle={`${SHOP_ITEMS.length} сайтов для разных ниш и форматов. Выбираете подходящий, мы меняем тексты, цены и фото под ваш бизнес, подключаем домен и ИИ-агента в Telegram.`}
+    callToAction={{ variant: 'primary', text: 'Смотреть каталог', href: '#catalog', icon: 'tabler:arrow-down' }}
+    callToAction2={{ text: 'Все демо', href: '/demos' }}
+  />
+
+  <section class="py-8">
+    <div class="mx-auto grid max-w-5xl grid-cols-2 gap-4 px-4 sm:grid-cols-4 sm:px-6">
+      {
+        [
+          { value: String(SHOP_ITEMS.length), label: 'готовых сайтов' },
+          { value: `от ${minPrice.toLocaleString('ru-RU').replace(/\u00A0/g, ' ')} ₽`, label: 'цена под ключ' },
+          { value: '2–3 дня', label: 'на адаптацию' },
+          { value: '0 ₽', label: 'первый месяц правок' },
+        ].map((stat) => (
+          <div class="rounded-2xl border border-gray-200 bg-white p-4 text-center dark:border-slate-700 dark:bg-slate-900">
+            <div class="text-2xl font-extrabold text-heading">{stat.value}</div>
+            <div class="mt-1 text-xs text-muted sm:text-sm">{stat.label}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <Features
+    id="included"
+    tagline="Что входит"
+    title="Покупаете не шаблон, а работающий сайт"
+    subtitle="Каждый готовый сайт — это не набор картинок, а полноценный сайт с текстами, структурой и подключённым ботом."
+    items={[
+      {
+        icon: 'tabler:file-code',
+        title: 'Исходники и репозиторий',
+        description: 'Сайт живёт в вашем GitHub-репозитории. Код открыт, его можно передать любому разработчику.',
+      },
+      {
+        icon: 'tabler:adjustments-horizontal',
+        title: 'Адаптация под ваш бизнес',
+        description: 'Меняем название, тексты, цены, фотографии и акценты так, чтобы сайт говорил о вас, а не о демо.',
+      },
+      {
+        icon: 'tabler:world',
+        title: 'Домен, хостинг и HTTPS',
+        description: 'Подключаем ваш домен или бесплатный поддомен, настраиваем сертификат и robots/sitemap.',
+      },
+      {
+        icon: 'tabler:brand-telegram',
+        title: 'ИИ-агент в Telegram',
+        description: 'Дальше вы правите тексты, цены и акции сообщением боту: он присылает ссылку на предпросмотр.',
+      },
+      {
+        icon: 'tabler:bolt',
+        title: 'Скорость и SEO-база',
+        description: 'Статический сайт грузится мгновенно, а заголовки, метатеги и разметка уже настроены.',
+      },
+      {
+        icon: 'tabler:shield-check',
+        title: 'Первый месяц правок — бесплатно',
+        description: 'Помогаем освоиться, вносим правки и отвечаем на вопросы в Telegram.',
+      },
+    ]}
+  />
+
+  <Steps
+    id="how"
+    tagline="Как проходит покупка"
+    title="От выбора сайта до запуска — 4 шага"
+    subtitle="Оплата после согласования задачи. Если сайт не подойдёт — подберём другой из каталога или соберём индивидуально."
+    items={[
+      {
+        icon: 'tabler:number-1',
+        title: 'Выбираете сайт в каталоге',
+        description: 'Смотрите демо, добавляете понравившийся сайт в корзину и оставляете заявку с контактами.',
+      },
+      {
+        icon: 'tabler:number-2',
+        title: 'Согласуем задачу и цену',
+        description: 'Связываемся в Telegram, уточняем нишу, структуру и пожелания. Цена фиксируется до старта.',
+      },
+      {
+        icon: 'tabler:number-3',
+        title: 'Адаптируем и показываем',
+        description: 'Меняем тексты, фото и цены, подключаем домен. Присылаем ссылку на предпросмотр.',
+      },
+      {
+        icon: 'tabler:number-4',
+        title: 'Запускаем и подключаем бота',
+        description: 'После одобрения сайт выходит на ваш домен, а вы получаете доступ к правкам через Telegram.',
+      },
+    ]}
+  />
+
+  <section id="catalog" class="relative py-16 md:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-base font-bold uppercase tracking-wide text-secondary dark:text-blue-200">Каталог</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-heading md:text-4xl font-heading">
+          {SHOP_ITEMS.length} готовых сайтов для бизнеса
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          Цены — за сайт под ключ с адаптацией под ваш бизнес. Обслуживание и правки через бота — от 2 900 ₽/мес, первый
+          месяц бесплатно.
+        </p>
+      </div>
+
+      {
+        SHOP_GROUPS.map((group) => (
+          <div class="mt-14">
+            <div class="mb-6 flex items-center justify-between gap-4">
+              <h3 class="text-2xl font-bold text-heading">{group.title}</h3>
+              <span class="rounded-full bg-gray-100 px-3 py-1 text-sm text-muted dark:bg-slate-800">
+                {group.items.length} {group.items.length === 1 ? 'сайт' : group.items.length < 5 ? 'сайта' : 'сайтов'}
+              </span>
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((item) => (
+                <ShopCard item={item} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <FAQs
+    id="faq"
+    tagline="Вопросы"
+    title="Частые вопросы о готовых сайтах"
+    items={[
+      {
+        title: 'Чем готовый сайт отличается от шаблона?',
+        description:
+          'Шаблон — это заготовка без содержания. Готовый сайт — это уже собранная страница с текстами, ценами, структурой и SEO-настройками под конкретную нишу. Мы адаптируем её под ваш бизнес и запускаем на вашем домене.',
+      },
+      {
+        title: 'Что если мой бизнес не подходит ни под одну нишу?',
+        description: `Напишите в Telegram ${SITE.telegramHandle}: подберём ближайший формат или соберём сайт индивидуально по тарифам «Старт» и «Бизнес».`,
+      },
+      {
+        title: 'Можно ли купить несколько сайтов?',
+        description: 'Да, добавьте в корзину столько сайтов, сколько нужно, — например, отдельный лендинг под каждую услугу или акцию.',
+      },
+      {
+        title: 'Как происходит оплата?',
+        description:
+          'После согласования задачи выставляем счёт или ссылку на оплату. Работаем по договору, для ИП и ООО предоставляем закрывающие документы.',
+      },
+      {
+        title: 'Как я буду вносить правки после запуска?',
+        description:
+          'Через Telegram-бота: пишете, что изменить, ИИ-агент готовит правку и присылает ссылку на предпросмотр. После вашего одобрения изменения выходят на сайт.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Не нашли подходящий сайт?"
+    subtitle="Напишите в Telegram — подберём формат под ваш бизнес или соберём сайт с нуля."
+    actions={[
+      { variant: 'primary', text: 'Написать в Telegram', href: SITE.telegram, target: '_blank', icon: 'tabler:brand-telegram' },
+      { text: 'Все демо', href: '/demos' },
+    ]}
+  />
+
+  <CartWidget />
+</Layout>

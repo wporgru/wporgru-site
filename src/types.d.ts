@@ -218,6 +218,8 @@ export interface Stats extends Omit<Headline, 'classes'>, Widget {
 export interface Pricing extends Omit<Headline, 'classes'>, Widget {
   prices?: Array<Price>;
   currency?: string;
+  /** Put the currency symbol after the amount (e.g. `4 900 ₽`) instead of before. */
+  currencyAfter?: boolean;
   billingLabels?: { monthly: string; yearly: string };
 }
 

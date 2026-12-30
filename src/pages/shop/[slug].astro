@@ -1,0 +1,140 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import ShopCard from '~/components/shop/ShopCard.astro';
+import CartWidget from '~/components/shop/CartWidget.astro';
+import { SHOP_ITEMS, formatPrice, getShopItem, type ShopItem } from '~/data/shop';
+import { SITE } from '~/data/site';
+
+export function getStaticPaths() {
+  return SHOP_ITEMS.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: ShopItem;
+}
+
+const { item } = Astro.props;
+
+const metadata = {
+  title: `${item.name} — готовый сайт за ${formatPrice(item.price)}`,
+  description: `${item.summary} Готовый сайт под ключ: адаптация под ваш бизнес, домен и ИИ-агент в Telegram. Цена — ${formatPrice(item.price)}.`,
+  openGraph: { type: 'product' },
+};
+
+const others = [
+  ...SHOP_ITEMS.filter((i) => i.group === item.group && i.slug !== item.slug),
+  ...SHOP_ITEMS.filter((i) => i.group !== item.group && i.slug !== item.slug),
+].slice(0, 3);
+
+const discount = Math.round((1 - item.price / item.oldPrice) * 100);
+---
+
+<Layout metadata={metadata}>
+  <div style={`--aw-color-primary: rgb(${item.accent}); --aw-color-secondary: rgb(${item.accent});`}>
+    <section class="relative pt-28 pb-12 md:pt-36 md:pb-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <nav class="mb-8 text-sm text-muted" aria-label="Навигационная цепочка">
+          <a href="/" class="hover:text-primary">Главная</a>
+          <span class="mx-2">/</span>
+          <a href="/shop" class="hover:text-primary">Магазин</a>
+          <span class="mx-2">/</span>
+          <span class="text-default">{item.name}</span>
+        </nav>
+
+        <div class="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+              <Icon name="tabler:package" class="h-4 w-4" />
+              Готовый сайт · {item.group}
+            </span>
+            <h1 class="mt-4 text-4xl font-bold tracking-tight text-heading md:text-5xl font-heading">{item.name}</h1>
+            <p class="mt-4 text-lg text-muted">{item.summary}</p>
+
+            <div class="mt-6 flex flex-wrap items-baseline gap-3">
+              <span class="text-4xl font-extrabold text-heading">{formatPrice(item.price)}</span>
+              <span class="text-lg text-muted line-through">{formatPrice(item.oldPrice)}</span>
+              <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-sm font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                выгода {discount}%
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-muted">
+              Сайт под ключ с адаптацией под ваш бизнес. Обслуживание и правки через бота — от 2 900 ₽/мес, первый месяц
+              бесплатно.
+            </p>
+
+            <ul class="mt-6 space-y-2">
+              {
+                item.includes.map((line) => (
+                  <li class="flex items-start gap-3 leading-6">
+                    <Icon name="tabler:circle-check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                    <span>{line}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                data-add-to-cart={item.slug}
+                data-cart-redirect="true"
+                class="btn-primary inline-flex items-center justify-center gap-2"
+              >
+                <Icon name="tabler:shopping-cart" class="h-5 w-5" />
+                Купить за {formatPrice(item.price)}
+              </button>
+              <a href={`/demos/${item.demoSlug}`} class="btn-secondary inline-flex items-center justify-center gap-2">
+                <Icon name="tabler:eye" class="h-5 w-5" />
+                Открыть демо
+              </a>
+            </div>
+            <p class="mt-4 text-sm text-muted">
+              Оплата после согласования задачи. Вопросы — в
+              <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+                Telegram {SITE.telegramHandle}</a
+              >.
+            </p>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+            <div class="flex items-center gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
+              <span class="h-3 w-3 rounded-full bg-red-400"></span>
+              <span class="h-3 w-3 rounded-full bg-amber-400"></span>
+              <span class="h-3 w-3 rounded-full bg-green-400"></span>
+              <span class="ml-3 truncate rounded-md bg-white px-3 py-1 text-xs text-muted dark:bg-slate-900">
+                demo.wporgru.ru/{item.slug}
+              </span>
+            </div>
+            <iframe
+              src={`/demos/${item.demoSlug}`}
+              title={`Демо сайта «${item.name}»`}
+              class="h-[420px] w-full sm:h-[560px]"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="py-12 md:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-base font-bold uppercase tracking-wide text-secondary dark:text-blue-200">Ещё из каталога</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-heading font-heading">Другие готовые сайты</h2>
+        </div>
+        <a href="/shop" class="btn-secondary inline-flex items-center gap-2">
+          Весь каталог
+          <Icon name="tabler:arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {others.map((other) => <ShopCard item={other} />)}
+      </div>
+    </div>
+  </section>
+
+  <CartWidget />
+</Layout>

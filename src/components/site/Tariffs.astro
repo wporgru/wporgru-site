@@ -1,0 +1,76 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { TARIFFS, type Tariff } from '~/data/site';
+
+export interface Props {
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  tariffs?: Tariff[];
+  id?: string;
+  classes?: Record<string, string>;
+}
+
+const {
+  tagline = 'Тарифы',
+  title = 'Сколько стоит сайт',
+  subtitle = 'Цена фиксируется до старта работ. Правки текстов, цен и фотографий через Telegram-бота входят в обслуживание.',
+  tariffs = TARIFFS,
+  id = 'pricing',
+  classes = {},
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass={`max-w-7xl mx-auto ${classes.container ?? ''}`}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes.headline as Record<string, string>} />
+
+  <div class="grid gap-6 md:grid-cols-3 items-stretch">
+    {
+      tariffs.map((tariff) => (
+        <div
+          class:list={[
+            'relative flex flex-col rounded-2xl border bg-white dark:bg-slate-900 p-8 shadow-sm',
+            tariff.highlight ? 'border-primary ring-1 ring-primary' : 'border-gray-200 dark:border-slate-700',
+          ]}
+        >
+          {tariff.ribbon && (
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white whitespace-nowrap">
+              {tariff.ribbon}
+            </span>
+          )}
+          <h3 class="text-xl font-bold uppercase tracking-wider text-heading text-center">{tariff.name}</h3>
+          <p class="mt-2 text-sm text-center text-muted min-h-[2.5rem]">{tariff.subtitle}</p>
+          <div class="my-6 text-center">
+            <div class="text-4xl font-extrabold text-heading">{tariff.price}</div>
+            <div class="mt-1 text-sm text-muted">обслуживание и правки — {tariff.monthly}</div>
+          </div>
+          <ul class="mb-8 space-y-2 text-left flex-1">
+            {tariff.features.map((feature) => (
+              <li class="flex items-start gap-3 leading-6">
+                <span class="mt-1 rounded-full bg-primary shrink-0">
+                  <Icon name="tabler:check" class="h-4 w-4 p-0.5 text-white" />
+                </span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto flex justify-center">
+            <Button
+              variant={tariff.highlight ? 'primary' : 'secondary'}
+              href="/contact"
+              text={tariff.highlight ? 'Обсудить проект' : 'Выбрать тариф'}
+              class="w-full max-w-[14rem]"
+            />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="mt-8 text-center text-sm text-muted">
+    Нужен сайт сложнее — магазин, каталог, оплата, интеграции? Посмотрите <a class="text-primary hover:underline" href="/pricing">подробное сравнение тарифов</a> или напишите в <a class="text-primary hover:underline" href="https://t.me/wporgru_bot" target="_blank" rel="noopener noreferrer">Telegram</a>.
+  </p>
+</WidgetWrapper>

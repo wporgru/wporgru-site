@@ -1,0 +1,238 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<a
+  href="/shop/cart"
+  class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-white shadow-lg transition hover:bg-primary/90"
+  aria-label="Корзина"
+>
+  <Icon name="tabler:shopping-cart" class="h-5 w-5" />
+  <span class="hidden text-sm font-semibold sm:inline">Корзина</span>
+  <span
+    data-cart-count
+    class="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-primary"
+  >
+    0
+  </span>
+</a>
+
+<div
+  id="cart-toast"
+  class="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg transition-opacity duration-300 dark:bg-white dark:text-slate-900"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script>
+  type CartLine = { slug: string; qty: number };
+  type CatalogItem = { slug: string; name: string; price: number; summary?: string };
+
+  const CART_KEY = 'wporgru_cart';
+  const ORDERS_KEY = 'wporgru_orders';
+
+  const readCart = (): CartLine[] => {
+    try {
+      const raw = localStorage.getItem(CART_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((l) => l && typeof l.slug === 'string' && l.qty > 0) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const writeCart = (cart: CartLine[]) => {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    document.dispatchEvent(new CustomEvent('cart:change'));
+  };
+
+  const addToCart = (slug: string) => {
+    const cart = readCart();
+    const line = cart.find((l) => l.slug === slug);
+    if (line) line.qty += 1;
+    else cart.push({ slug, qty: 1 });
+    writeCart(cart);
+  };
+
+  const toast = (message: string) => {
+    const el = document.getElementById('cart-toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.remove('opacity-0');
+    window.setTimeout(() => el.classList.add('opacity-0'), 2200);
+  };
+
+  const updateBadge = () => {
+    const count = readCart().reduce((sum, l) => sum + l.qty, 0);
+    document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
+      el.textContent = String(count);
+    });
+  };
+
+  const formatPrice = (value: number) => `${value.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} ₽`;
+
+  const readCatalog = (): CatalogItem[] => {
+    const el = document.getElementById('shop-catalog');
+    if (!el) return [];
+    try {
+      return JSON.parse(el.textContent || '[]');
+    } catch {
+      return [];
+    }
+  };
+
+  const renderCartPage = () => {
+    const root = document.getElementById('cart-root');
+    if (!root) return;
+    const catalog = readCatalog();
+    const bySlug = new Map(catalog.map((item) => [item.slug, item]));
+    const cart = readCart().filter((line) => bySlug.has(line.slug));
+
+    const empty = document.getElementById('cart-empty');
+    const layout = document.getElementById('cart-layout');
+    const success = document.getElementById('cart-success');
+
+    if (!cart.length) {
+      empty?.classList.remove('hidden');
+      if (layout) layout.style.display = 'none';
+      if (success) success.style.display = 'none';
+      return;
+    }
+    empty?.classList.add('hidden');
+    if (layout) layout.style.display = 'grid';
+    if (success) success.style.display = 'none';
+
+    let total = 0;
+    const rows = cart
+      .map((line) => {
+        const item = bySlug.get(line.slug)!;
+        const sum = item.price * line.qty;
+        total += sum;
+        return `
+          <div class="flex flex-col gap-3 border-b border-gray-200 py-4 last:border-0 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <a href="/shop/${item.slug}" class="font-semibold text-heading hover:text-primary">${item.name}</a>
+              <div class="mt-0.5 text-sm text-muted">${formatPrice(item.price)} за сайт</div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="inline-flex items-center rounded-full border border-gray-200 dark:border-slate-700">
+                <button type="button" class="h-9 w-9 rounded-l-full text-lg font-semibold text-muted hover:text-primary" data-cart-dec="${item.slug}" aria-label="Уменьшить количество">−</button>
+                <span class="w-8 text-center text-sm font-semibold">${line.qty}</span>
+                <button type="button" class="h-9 w-9 rounded-r-full text-lg font-semibold text-muted hover:text-primary" data-cart-inc="${item.slug}" aria-label="Увеличить количество">+</button>
+              </div>
+              <div class="w-28 text-right font-bold text-heading">${formatPrice(sum)}</div>
+              <button type="button" class="text-sm text-muted hover:text-red-600" data-cart-remove="${item.slug}" aria-label="Удалить">✕</button>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    const list = document.getElementById('cart-lines');
+    if (list) list.innerHTML = rows;
+    const totalEl = document.getElementById('cart-total');
+    if (totalEl) totalEl.textContent = formatPrice(total);
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-add-to-cart]');
+    if (target) {
+      const slug = target.dataset.addToCart;
+      if (slug) {
+        addToCart(slug);
+        if (target.dataset.cartRedirect) {
+          window.location.href = '/shop/cart';
+        } else {
+          toast('Сайт добавлен в корзину');
+        }
+      }
+      return;
+    }
+
+    const inc = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-cart-inc]');
+    if (inc?.dataset.cartInc) {
+      addToCart(inc.dataset.cartInc);
+      return;
+    }
+
+    const dec = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-cart-dec]');
+    if (dec?.dataset.cartDec) {
+      const cart = readCart();
+      const line = cart.find((l) => l.slug === dec.dataset.cartDec);
+      if (line) {
+        line.qty -= 1;
+        writeCart(cart.filter((l) => l.qty > 0));
+      }
+      return;
+    }
+
+    const remove = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-cart-remove]');
+    if (remove?.dataset.cartRemove) {
+      writeCart(readCart().filter((l) => l.slug !== remove.dataset.cartRemove));
+    }
+  });
+
+  document.addEventListener('cart:change', () => {
+    updateBadge();
+    renderCartPage();
+  });
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target as HTMLFormElement | null;
+    if (!form || form.id !== 'cart-form') return;
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const contact = String(data.get('contact') || '').trim();
+    const comment = String(data.get('comment') || '').trim();
+    const error = document.getElementById('cart-form-error');
+
+    if (name.length < 2 || contact.length < 4) {
+      if (error) error.textContent = 'Укажите имя и способ связи — телефон, Telegram или email.';
+      return;
+    }
+    if (error) error.textContent = '';
+
+    const catalog = readCatalog();
+    const bySlug = new Map(catalog.map((item) => [item.slug, item]));
+    const items = readCart()
+      .filter((line) => bySlug.has(line.slug))
+      .map((line) => ({ slug: line.slug, name: bySlug.get(line.slug)!.name, qty: line.qty, price: bySlug.get(line.slug)!.price }));
+    if (!items.length) return;
+
+    const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const orders = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    })();
+    const order = {
+      id: `W-${String(orders.length + 1).padStart(4, '0')}`,
+      date: new Date().toISOString(),
+      customer: { name, contact, comment },
+      items,
+      total,
+    };
+    orders.push(order);
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    writeCart([]);
+
+    const layout = document.getElementById('cart-layout');
+    const success = document.getElementById('cart-success');
+    const successText = document.getElementById('cart-success-text');
+    if (layout) layout.style.display = 'none';
+    if (successText) {
+      successText.textContent = `Заявка ${order.id} на сумму ${formatPrice(total)} сохранена. Мы свяжемся с вами по указанным контактам.`;
+    }
+    if (success) success.style.display = 'block';
+  });
+
+  updateBadge();
+  renderCartPage();
+  document.addEventListener('astro:page-load', () => {
+    updateBadge();
+    renderCartPage();
+  });
+</script>

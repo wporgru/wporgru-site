@@ -11,7 +11,8 @@ const {
   tagline = await Astro.slots.render('tagline'),
   prices = [],
   currency = '$',
-  billingLabels = { monthly: 'Monthly', yearly: 'Yearly' },
+  currencyAfter = false,
+  billingLabels = { monthly: 'Ежемесячно', yearly: 'Ежегодно' },
 
   id,
   isDark = false,
@@ -40,7 +41,7 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
           <div
             class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-1 text-sm font-medium"
             role="group"
-            aria-label="Billing period"
+            aria-label="Период оплаты"
           >
             <button
               type="button"
@@ -107,8 +108,9 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
                             (billing) => (
                               <div class:list={['aw-price', `aw-price-${billing}`]} data-billing={billing}>
                                 <div class="flex items-center justify-center text-center mb-1">
-                                  <span class="text-5xl">{currency}</span>
+                                  {!currencyAfter && <span class="text-5xl">{currency}</span>}
                                   <span class="text-6xl font-extrabold">{isDual(price) ? price[billing] : price}</span>
+                                  {currencyAfter && <span class="text-4xl ml-1">{currency}</span>}
                                 </div>
                                 <span class="text-base leading-6 lowercase text-gray-600 dark:text-slate-400">
                                   {periodFor(period, billing)}

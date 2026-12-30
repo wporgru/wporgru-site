@@ -1,0 +1,152 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SITE } from '~/data/site';
+import { getPermalink } from '~/utils/permalinks';
+import type { Demo } from '~/data/demos/types';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+const { hero } = demo;
+const primary = hero.primaryAction ?? { text: 'Оставить заявку', href: '#contact', variant: 'primary' as const };
+const secondary = hero.secondaryAction ?? { text: 'Услуги и цены', href: '#services' };
+const centered = hero.variant === 'center';
+const mockItems = hero.mockItems ?? [];
+---
+
+<section class="relative overflow-hidden border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-slate-950">
+  <div
+    class="pointer-events-none absolute inset-0"
+    style={`background: radial-gradient(55% 70% at 88% 0%, rgb(${demo.accent} / 0.22), transparent 65%), radial-gradient(45% 60% at 0% 100%, rgb(${demo.accent} / 0.10), transparent 60%)`}
+  >
+  </div>
+  <div class="relative mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 lg:px-8 lg:pt-8 lg:pb-20">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400" aria-label="Хлебные крошки">
+      <a class="hover:text-primary" href={getPermalink('/')}>Главная</a>
+      <span aria-hidden="true">/</span>
+      <a class="hover:text-primary" href={getPermalink('/demos')}>Демо</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-gray-700 dark:text-gray-300">{demo.group}</span>
+    </nav>
+
+    <div class="mt-5 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white/85 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800 dark:bg-slate-900/70">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+          Демо-пример сайта
+        </span>
+        <span class="text-sm text-gray-600 dark:text-gray-400">Адаптируем под ваш бизнес за 2–3 дня.</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href={getPermalink('/contact')}
+          class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          style={`background: rgb(${demo.accent});`}
+        >
+          Хочу такой же
+        </a>
+        <a
+          href={getPermalink('/shop')}
+          class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-semibold text-gray-800 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-slate-900 dark:text-gray-200"
+        >
+          Купить готовый
+        </a>
+      </div>
+    </div>
+
+    <div class:list={['mt-10 grid items-center gap-10', centered ? '' : 'lg:grid-cols-2']}>
+      <div class:list={[centered && 'mx-auto max-w-3xl text-center']}>
+        {
+          hero.badge && (
+            <span
+              class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-wide uppercase"
+              style={`border-color: rgb(${demo.accent} / 0.35); color: rgb(${demo.accent}); background: rgb(${demo.accent} / 0.08)`}
+            >
+              {hero.badge}
+            </span>
+          )
+        }
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">{hero.title}</h1>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">{hero.subtitle}</p>
+
+        <div class:list={['mt-7 flex flex-wrap gap-3', centered && 'justify-center']}>
+          <a
+            href={primary.href}
+            class="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            style={`background: rgb(${demo.accent});`}
+          >
+            {primary.icon && <Icon name={primary.icon} class="h-5 w-5" />}
+            {primary.text}
+          </a>
+          <a
+            href={secondary.href}
+            class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-slate-900 dark:text-gray-200"
+          >
+            {secondary.text}
+          </a>
+        </div>
+
+        {
+          hero.highlights && hero.highlights.length > 0 && (
+            <ul class:list={['mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700 dark:text-gray-300', centered && 'justify-center']}>
+              {hero.highlights.map((item) => (
+                <li class="flex items-center gap-1.5">
+                  <Icon name="tabler:circle-check" class="h-4 w-4" style={`color: rgb(${demo.accent});`} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class:list={['relative mx-auto w-full max-w-md', centered && 'mt-2']}>
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-slate-900">
+          <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-3 dark:border-gray-800">
+            <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            <span class="ml-3 flex-1 truncate rounded-md bg-gray-100 px-2 py-1 text-[11px] text-gray-500 dark:bg-slate-800 dark:text-gray-400">
+              demo.wporgru.ru/{demo.slug}
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-3">
+              <span
+                class="inline-flex h-11 w-11 items-center justify-center rounded-xl"
+                style={`background: rgb(${demo.accent} / 0.12); color: rgb(${demo.accent});`}
+              >
+                <Icon name={demo.icon} class="h-6 w-6" />
+              </span>
+              <div>
+                <div class="text-sm font-semibold text-gray-900 dark:text-white">{hero.mockTitle ?? demo.name}</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">{demo.group}</div>
+              </div>
+            </div>
+
+            {
+              mockItems.length > 0 && (
+                <ul class="mt-4 space-y-2">
+                  {mockItems.map((item) => (
+                    <li class="flex items-center justify-between gap-3 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 text-xs text-gray-700 dark:border-gray-800 dark:bg-slate-800/60 dark:text-gray-200">
+                      <span>{item}</span>
+                      <Icon name="tabler:arrow-right" class="h-3.5 w-3.5 shrink-0 opacity-50" />
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+
+            <div class="mt-5 rounded-xl px-3 py-2.5 text-center text-xs font-semibold text-white" style={`background: rgb(${demo.accent});`}>
+              Оставить заявку
+            </div>
+            <p class="mt-2 text-center text-[11px] text-gray-400 dark:text-gray-500">
+              Пример интерфейса. Заявки приходят в Telegram {SITE.telegramHandle}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

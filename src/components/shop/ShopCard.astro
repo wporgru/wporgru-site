@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+import { formatPrice, type ShopItem } from '~/data/shop';
+
+export interface Props {
+  item: ShopItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+  <div class="h-1.5 w-full" style={`background: rgb(${item.accent});`}></div>
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl" style={`background: rgb(${item.accent} / 0.12); color: rgb(${item.accent});`}>
+        <Icon name={item.icon} class="h-5 w-5" />
+      </span>
+      <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-muted dark:bg-slate-800">{item.group}</span>
+    </div>
+
+    <h3 class="mt-4 text-lg font-bold leading-snug text-heading">
+      <a href={`/shop/${item.slug}`} class="hover:text-primary">{item.name}</a>
+    </h3>
+    <p class="mt-2 text-sm text-muted line-clamp-3">{item.summary}</p>
+
+    <div class="mt-4 flex items-baseline gap-2">
+      <span class="text-2xl font-extrabold text-heading">{formatPrice(item.price)}</span>
+      <span class="text-sm text-muted line-through">{formatPrice(item.oldPrice)}</span>
+    </div>
+    <p class="mt-1 text-xs text-muted">Исходники, установка и правки под ваш бизнес включены</p>
+
+    <div class="mt-auto flex flex-col gap-2 pt-5 sm:flex-row">
+      <button
+        type="button"
+        data-add-to-cart={item.slug}
+        class="btn-primary inline-flex flex-1 items-center justify-center gap-1.5 text-sm"
+      >
+        <Icon name="tabler:shopping-cart" class="h-4 w-4" />
+        Купить
+      </button>
+      <a href={`/demos/${item.demoSlug}`} class="btn-secondary inline-flex flex-1 items-center justify-center gap-1.5 text-sm">
+        <Icon name="tabler:eye" class="h-4 w-4" />
+        Демо
+      </a>
+    </div>
+  </div>
+</article>

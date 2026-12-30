@@ -1,5 +1,5 @@
 site:
-  name: AstroWind
+  name: wporgru
   site: 'https://wporgru.go.altare.global'
   base: '/'
   trailingSlash: false
@@ -9,14 +9,14 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: 'Сайты, которые правятся в Telegram — wporgru'
+    template: '%s — wporgru'
+  description: 'Делаем сайты под ключ и подключаем ИИ-агента: меняйте тексты, цены и блоки сообщением в Telegram. Запуск от 29 900 ₽, готовые сайты для бизнеса — от 29 900 ₽.'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: wporgru
     images:
       - url: '~/assets/images/default.png'
         width: 1200
@@ -26,7 +26,7 @@ metadata:
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: ru
   textDirection: ltr
 
 apps:
@@ -36,7 +36,7 @@ apps:
 
     post:
       isEnabled: true
-      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      permalink: '/blog/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
       robots:
         index: true
 
