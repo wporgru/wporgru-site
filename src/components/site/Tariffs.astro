@@ -11,7 +11,7 @@ export interface Props {
   subtitle?: string;
   tariffs?: Tariff[];
   id?: string;
-  classes?: Record<string, string>;
+  classes?: Record<string, string | Record<string, string>>;
 }
 
 const {
@@ -22,10 +22,13 @@ const {
   id = 'pricing',
   classes = {},
 } = Astro.props;
+
+const containerClass = typeof classes.container === 'string' ? classes.container : '';
+const headlineClass = (classes.headline ?? {}) as Record<string, string>;
 ---
 
-<WidgetWrapper id={id} containerClass={`max-w-7xl mx-auto ${classes.container ?? ''}`}>
-  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes.headline as Record<string, string>} />
+<WidgetWrapper id={id} containerClass={`max-w-7xl mx-auto ${containerClass}`}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={headlineClass} />
 
   <div class="grid gap-6 md:grid-cols-3 items-stretch">
     {
@@ -71,6 +74,14 @@ const {
   </div>
 
   <p class="mt-8 text-center text-sm text-muted">
-    Нужен сайт сложнее — магазин, каталог, оплата, интеграции? Посмотрите <a class="text-primary hover:underline" href="/pricing">подробное сравнение тарифов</a> или напишите в <a class="text-primary hover:underline" href="https://t.me/wporgru_bot" target="_blank" rel="noopener noreferrer">Telegram</a>.
+    Нужен сайт сложнее — магазин, каталог, оплата, интеграции? Посмотрите <a
+      class="text-primary hover:underline"
+      href="/pricing">подробное сравнение тарифов</a
+    > или напишите в <a
+      class="text-primary hover:underline"
+      href="https://t.me/wporgru_bot"
+      target="_blank"
+      rel="noopener noreferrer">Telegram</a
+    >.
   </p>
 </WidgetWrapper>

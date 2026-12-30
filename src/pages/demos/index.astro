@@ -23,15 +23,18 @@ const formatItems = FORMAT_DEMOS.map((f) => getDemo(f.slug)).filter((d): d is No
 
 <PageLayout metadata={metadata}>
   <section class="relative overflow-hidden border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-slate-950">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_80%_0%,rgba(37,99,235,0.16),transparent_65%)]"></div>
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_80%_0%,rgba(37,99,235,0.16),transparent_65%)]"
+    >
+    </div>
     <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
       <p class="text-sm font-semibold tracking-wide text-primary uppercase">Каталог демо</p>
       <h1 class="mt-2 max-w-3xl text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
         {demos.length} демо-сайтов: выберите нишу или формат
       </h1>
       <p class="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-        {industryCount} отраслевых примеров для разных сфер бизнеса и {formatCount} формата: SaaS, стартап, мобильное
-        приложение, личный сайт эксперта и лендинг. Любой из них мы адаптируем под ваш бизнес — или продадим готовым.
+        {industryCount} отраслевых примеров для разных сфер бизнеса и {formatCount} формата: SaaS, стартап, мобильное приложение,
+        личный сайт эксперта и лендинг. Любой из них мы адаптируем под ваш бизнес — или продадим готовым.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a
@@ -120,7 +123,10 @@ const formatItems = FORMAT_DEMOS.map((f) => getDemo(f.slug)).filter((d): d is No
     </div>
   </section>
 
-  <section id="formats" class="scroll-mt-24 border-t border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-slate-950">
+  <section
+    id="formats"
+    class="scroll-mt-24 border-t border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-slate-950"
+  >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <p class="text-sm font-semibold tracking-wide text-primary uppercase">Форматы сайтов</p>
@@ -167,8 +173,8 @@ const formatItems = FORMAT_DEMOS.map((f) => getDemo(f.slug)).filter((d): d is No
         Понравился какой-то пример?
       </h2>
       <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-        Напишите, какой сайт взять за основу, — адаптируем под ваш бизнес, подключим домен и настроим ИИ-агента для правок
-        в Telegram.
+        Напишите, какой сайт взять за основу, — адаптируем под ваш бизнес, подключим домен и настроим ИИ-агента для
+        правок в Telegram.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <a

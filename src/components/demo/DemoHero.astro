@@ -31,9 +31,13 @@ const mockItems = hero.mockItems ?? [];
       <span class="text-gray-700 dark:text-gray-300">{demo.group}</span>
     </nav>
 
-    <div class="mt-5 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white/85 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800 dark:bg-slate-900/70">
+    <div
+      class="mt-5 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white/85 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800 dark:bg-slate-900/70"
+    >
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900"
+        >
           Демо-пример сайта
         </span>
         <span class="text-sm text-gray-600 dark:text-gray-400">Адаптируем под ваш бизнес за 2–3 дня.</span>
@@ -89,7 +93,12 @@ const mockItems = hero.mockItems ?? [];
 
         {
           hero.highlights && hero.highlights.length > 0 && (
-            <ul class:list={['mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700 dark:text-gray-300', centered && 'justify-center']}>
+            <ul
+              class:list={[
+                'mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700 dark:text-gray-300',
+                centered && 'justify-center',
+              ]}
+            >
               {hero.highlights.map((item) => (
                 <li class="flex items-center gap-1.5">
                   <Icon name="tabler:circle-check" class="h-4 w-4" style={`color: rgb(${demo.accent});`} />
@@ -102,12 +111,16 @@ const mockItems = hero.mockItems ?? [];
       </div>
 
       <div class:list={['relative mx-auto w-full max-w-md', centered && 'mt-2']}>
-        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-slate-900">
+        <div
+          class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-slate-900"
+        >
           <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-3 dark:border-gray-800">
             <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-            <span class="ml-3 flex-1 truncate rounded-md bg-gray-100 px-2 py-1 text-[11px] text-gray-500 dark:bg-slate-800 dark:text-gray-400">
+            <span
+              class="ml-3 flex-1 truncate rounded-md bg-gray-100 px-2 py-1 text-[11px] text-gray-500 dark:bg-slate-800 dark:text-gray-400"
+            >
               demo.wporgru.ru/{demo.slug}
             </span>
           </div>
@@ -138,7 +151,10 @@ const mockItems = hero.mockItems ?? [];
               )
             }
 
-            <div class="mt-5 rounded-xl px-3 py-2.5 text-center text-xs font-semibold text-white" style={`background: rgb(${demo.accent});`}>
+            <div
+              class="mt-5 rounded-xl px-3 py-2.5 text-center text-xs font-semibold text-white"
+              style={`background: rgb(${demo.accent});`}
+            >
               Оставить заявку
             </div>
             <p class="mt-2 text-center text-[11px] text-gray-400 dark:text-gray-500">

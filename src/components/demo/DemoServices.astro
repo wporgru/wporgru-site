@@ -16,7 +16,11 @@ const { tagline, title, subtitle, items } = Astro.props;
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl text-center">
       {tagline && <p class="text-sm font-semibold tracking-wide text-primary uppercase">{tagline}</p>}
-      {title && <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">{title}</h2>}
+      {
+        title && (
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">{title}</h2>
+        )
+      }
       {subtitle && <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">{subtitle}</p>}
     </div>
 
@@ -31,19 +35,20 @@ const { tagline, title, subtitle, items } = Astro.props;
               </span>
             </div>
             {item.description && <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">{item.description}</p>}
-            {
-              item.includes && item.includes.length > 0 && (
-                <ul class="mt-4 space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
-                  {item.includes.map((line) => (
-                    <li class="flex items-start gap-2">
-                      <Icon name="tabler:check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              )
-            }
-            <a href="#contact" class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary hover:underline">
+            {item.includes && item.includes.length > 0 && (
+              <ul class="mt-4 space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+                {item.includes.map((line) => (
+                  <li class="flex items-start gap-2">
+                    <Icon name="tabler:check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a
+              href="#contact"
+              class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary hover:underline"
+            >
               Заказать
               <Icon name="tabler:arrow-right" class="h-4 w-4" />
             </a>

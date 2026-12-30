@@ -121,7 +121,15 @@ const cleanPeriod = (period?: string) => (period ? period.replace(/^₽\s*/, '')
     }
 
     if (s.type === 'text') {
-      return <DemoText tagline={s.tagline} title={s.title} subtitle={s.subtitle} paragraphs={s.paragraphs} points={s.points} />;
+      return (
+        <DemoText
+          tagline={s.tagline}
+          title={s.title}
+          subtitle={s.subtitle}
+          paragraphs={s.paragraphs}
+          points={s.points}
+        />
+      );
     }
 
     return null;

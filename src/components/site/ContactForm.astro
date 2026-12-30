@@ -69,8 +69,8 @@ import { Icon } from 'astro-icon/components';
   <h2 class="mt-4 text-2xl font-bold text-heading">Заявка сохранена</h2>
   <p id="lead-success-text" class="mt-3 text-muted"></p>
   <p class="mt-3 text-sm text-muted">
-    Сайт пока работает в демо-режиме: заявка сохранена в этом браузере. После подключения бота заявки будут приходить
-    в Telegram, а пока напишите нам напрямую — @wporgru_bot.
+    Сайт пока работает в демо-режиме: заявка сохранена в этом браузере. После подключения бота заявки будут приходить в
+    Telegram, а пока напишите нам напрямую — @wporgru_bot.
   </p>
 </div>
 
@@ -99,14 +99,21 @@ import { Icon } from 'astro-icon/components';
         return [];
       }
     })();
-    const lead = { id: `L-${String(leads.length + 1).padStart(4, '0')}`, date: new Date().toISOString(), name, contact, message };
+    const lead = {
+      id: `L-${String(leads.length + 1).padStart(4, '0')}`,
+      date: new Date().toISOString(),
+      name,
+      contact,
+      message,
+    };
     leads.push(lead);
     localStorage.setItem(LEAD_KEY, JSON.stringify(leads));
 
     leadForm.style.display = 'none';
     const success = document.getElementById('lead-success');
     const text = document.getElementById('lead-success-text');
-    if (text) text.textContent = `${name}, спасибо! Заявка ${lead.id} принята. Свяжемся с вами по контакту: ${contact}.`;
+    if (text)
+      text.textContent = `${name}, спасибо! Заявка ${lead.id} принята. Свяжемся с вами по контакту: ${contact}.`;
     if (success) success.style.display = 'block';
   });
 </script>

@@ -11,9 +11,14 @@ interface Props {
 const { demo } = Astro.props;
 ---
 
-<section id="contact" class="scroll-mt-24 border-t border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-slate-950">
+<section
+  id="contact"
+  class="scroll-mt-24 border-t border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-slate-950"
+>
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <div class="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-10 dark:border-gray-800 dark:bg-slate-900">
+    <div
+      class="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-10 dark:border-gray-800 dark:bg-slate-900"
+    >
       <div class="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <p class="text-sm font-semibold tracking-wide text-primary uppercase">Демо-пример · {demo.name}</p>
@@ -21,8 +26,8 @@ const { demo } = Astro.props;
             Хочу такой же сайт
           </h2>
           <p class="mt-4 text-gray-600 dark:text-gray-300">
-            Это демонстрационная страница для ниши «{demo.group}». Мы адаптируем структуру, тексты, цены и дизайн под ваш
-            бизнес — или доработаем готовый шаблон. Запуск — от 3 рабочих дней.
+            Это демонстрационная страница для ниши «{demo.group}». Мы адаптируем структуру, тексты, цены и дизайн под
+            ваш бизнес — или доработаем готовый шаблон. Запуск — от 3 рабочих дней.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
             <a
@@ -44,12 +49,18 @@ const { demo } = Astro.props;
             </a>
           </div>
         </div>
-        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5 text-sm dark:border-gray-800 dark:bg-slate-950/60">
-          <div class="text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">Контакты для заявок</div>
+        <div
+          class="rounded-2xl border border-gray-200 bg-gray-50 p-5 text-sm dark:border-gray-800 dark:bg-slate-950/60"
+        >
+          <div class="text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
+            Контакты для заявок
+          </div>
           <ul class="mt-4 space-y-3 text-gray-700 dark:text-gray-200">
             <li class="flex items-center gap-2.5">
               <Icon name="tabler:brand-telegram" class="h-4 w-4 text-primary" />
-              <a class="hover:text-primary" href={SITE.telegram} target="_blank" rel="noopener noreferrer">{SITE.telegramHandle}</a>
+              <a class="hover:text-primary" href={SITE.telegram} target="_blank" rel="noopener noreferrer"
+                >{SITE.telegramHandle}</a
+              >
             </li>
             <li class="flex items-center gap-2.5">
               <Icon name="tabler:phone" class="h-4 w-4 text-primary" />

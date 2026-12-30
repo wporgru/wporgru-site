@@ -6,14 +6,7 @@ import { b2bDemos } from './b2b';
 import { formatDemos } from './formats';
 import type { Demo } from './types';
 
-export const demos: Demo[] = [
-  ...legalDemos,
-  ...homeDemos,
-  ...autoDemos,
-  ...leisureDemos,
-  ...b2bDemos,
-  ...formatDemos,
-];
+export const demos: Demo[] = [...legalDemos, ...homeDemos, ...autoDemos, ...leisureDemos, ...b2bDemos, ...formatDemos];
 
 export const industryDemos = demos.filter((demo) => demo.category === 'industry');
 export const formatDemoPages = demos.filter((demo) => demo.category === 'format');

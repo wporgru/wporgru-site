@@ -111,13 +111,25 @@ const featuredShop = ['yurist-biznes', 'remont-kvartir', 'baza-otdyha']
         label: 'Правка текста или цены',
         values: ['входит в обслуживание', 'от 2 000 ₽ и 1–3 дня', 'самостоятельно в редакторе'],
       },
-      { group: 'Стоимость', label: 'Обслуживание', values: ['от 2 900 ₽/мес', 'от 10 000 ₽/мес', 'тариф конструктора'] },
+      {
+        group: 'Стоимость',
+        label: 'Обслуживание',
+        values: ['от 2 900 ₽/мес', 'от 10 000 ₽/мес', 'тариф конструктора'],
+      },
       { group: 'Скорость', label: 'Запуск сайта', values: ['3–10 дней', 'от 1 месяца', '1–2 дня'] },
       { group: 'Скорость', label: 'Срок одной правки', values: ['минуты', '1–3 дня', 'самостоятельно'] },
       { group: 'Результат', label: 'Уникальный дизайн', values: [true, true, false] },
       { group: 'Результат', label: 'Скорость загрузки и SEO-база', values: [true, true, 'ограничено тарифом'] },
-      { group: 'Результат', label: 'Сайт принадлежит вам', values: ['код в вашем репозитории', 'обычно да', 'нет, аренда'] },
-      { group: 'Результат', label: 'Правки без программиста', values: ['через Telegram-бота', false, 'вручную в редакторе'] },
+      {
+        group: 'Результат',
+        label: 'Сайт принадлежит вам',
+        values: ['код в вашем репозитории', 'обычно да', 'нет, аренда'],
+      },
+      {
+        group: 'Результат',
+        label: 'Правки без программиста',
+        values: ['через Telegram-бота', false, 'вручную в редакторе'],
+      },
     ]}
   />
 
@@ -158,7 +170,8 @@ const featuredShop = ['yurist-biznes', 'remont-kvartir', 'baza-otdyha']
       {
         icon: 'tabler:code',
         title: 'Сайт принадлежит вам',
-        description: 'Исходный код лежит в вашем GitHub-репозитории. Его можно передать любому разработчику и развивать дальше.',
+        description:
+          'Исходный код лежит в вашем GitHub-репозитории. Его можно передать любому разработчику и развивать дальше.',
       },
     ]}
   />
@@ -172,7 +185,8 @@ const featuredShop = ['yurist-biznes', 'remont-kvartir', 'baza-otdyha']
       {
         icon: 'tabler:message-circle',
         title: 'Пишете боту',
-        description: 'Рассказываете, какой сайт нужен, или выбираете готовый из каталога. Бот задаёт уточняющие вопросы.',
+        description:
+          'Рассказываете, какой сайт нужен, или выбираете готовый из каталога. Бот задаёт уточняющие вопросы.',
       },
       {
         icon: 'tabler:sparkles',
@@ -187,7 +201,8 @@ const featuredShop = ['yurist-biznes', 'remont-kvartir', 'baza-otdyha']
       {
         icon: 'tabler:rocket',
         title: 'Одобряете — сайт на вашем домене',
-        description: 'После нажатия «Опубликовать» изменения выходят на основной сайт. Дальше правите так же — сообщением.',
+        description:
+          'После нажатия «Опубликовать» изменения выходят на основной сайт. Дальше правите так же — сообщением.',
       },
     ]}
   />
@@ -314,7 +329,13 @@ const featuredShop = ['yurist-biznes', 'remont-kvartir', 'baza-otdyha']
     title="Готовы заменить вебмастера ботом?"
     subtitle="Напишите в Telegram — за 10 минут разберём вашу задачу и подберём формат сайта."
     actions={[
-      { variant: 'primary', text: 'Написать в Telegram', href: SITE_INFO.telegram, target: '_blank', icon: 'tabler:brand-telegram' },
+      {
+        variant: 'primary',
+        text: 'Написать в Telegram',
+        href: SITE_INFO.telegram,
+        target: '_blank',
+        icon: 'tabler:brand-telegram',
+      },
       { text: 'Оставить заявку', href: '/contact' },
     ]}
   />

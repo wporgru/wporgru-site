@@ -9,14 +9,21 @@ export interface Props {
 const { item } = Astro.props;
 ---
 
-<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+<article
+  class="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+>
   <div class="h-1.5 w-full" style={`background: rgb(${item.accent});`}></div>
   <div class="flex flex-1 flex-col p-6">
     <div class="flex items-center justify-between gap-2">
-      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl" style={`background: rgb(${item.accent} / 0.12); color: rgb(${item.accent});`}>
+      <span
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl"
+        style={`background: rgb(${item.accent} / 0.12); color: rgb(${item.accent});`}
+      >
         <Icon name={item.icon} class="h-5 w-5" />
       </span>
-      <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-muted dark:bg-slate-800">{item.group}</span>
+      <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-muted dark:bg-slate-800"
+        >{item.group}</span
+      >
     </div>
 
     <h3 class="mt-4 text-lg font-bold leading-snug text-heading">
@@ -39,7 +46,10 @@ const { item } = Astro.props;
         <Icon name="tabler:shopping-cart" class="h-4 w-4" />
         Купить
       </button>
-      <a href={`/demos/${item.demoSlug}`} class="btn-secondary inline-flex flex-1 items-center justify-center gap-1.5 text-sm">
+      <a
+        href={`/demos/${item.demoSlug}`}
+        class="btn-secondary inline-flex flex-1 items-center justify-center gap-1.5 text-sm"
+      >
         <Icon name="tabler:eye" class="h-4 w-4" />
         Демо
       </a>

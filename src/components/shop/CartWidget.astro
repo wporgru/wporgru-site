@@ -22,7 +22,8 @@ import { Icon } from 'astro-icon/components';
   class="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg transition-opacity duration-300 dark:bg-white dark:text-slate-900"
   role="status"
   aria-live="polite"
-></div>
+>
+</div>
 
 <script>
   type CartLine = { slug: string; qty: number };
@@ -197,7 +198,12 @@ import { Icon } from 'astro-icon/components';
     const bySlug = new Map(catalog.map((item) => [item.slug, item]));
     const items = readCart()
       .filter((line) => bySlug.has(line.slug))
-      .map((line) => ({ slug: line.slug, name: bySlug.get(line.slug)!.name, qty: line.qty, price: bySlug.get(line.slug)!.price }));
+      .map((line) => ({
+        slug: line.slug,
+        name: bySlug.get(line.slug)!.name,
+        qty: line.qty,
+        price: bySlug.get(line.slug)!.price,
+      }));
     if (!items.length) return;
 
     const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);

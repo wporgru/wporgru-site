@@ -164,7 +164,8 @@ const minPrice = Math.min(...SHOP_ITEMS.map((item) => item.price));
       },
       {
         title: 'Можно ли купить несколько сайтов?',
-        description: 'Да, добавьте в корзину столько сайтов, сколько нужно, — например, отдельный лендинг под каждую услугу или акцию.',
+        description:
+          'Да, добавьте в корзину столько сайтов, сколько нужно, — например, отдельный лендинг под каждую услугу или акцию.',
       },
       {
         title: 'Как происходит оплата?',
@@ -183,7 +184,13 @@ const minPrice = Math.min(...SHOP_ITEMS.map((item) => item.price));
     title="Не нашли подходящий сайт?"
     subtitle="Напишите в Telegram — подберём формат под ваш бизнес или соберём сайт с нуля."
     actions={[
-      { variant: 'primary', text: 'Написать в Telegram', href: SITE.telegram, target: '_blank', icon: 'tabler:brand-telegram' },
+      {
+        variant: 'primary',
+        text: 'Написать в Telegram',
+        href: SITE.telegram,
+        target: '_blank',
+        icon: 'tabler:brand-telegram',
+      },
       { text: 'Все демо', href: '/demos' },
     ]}
   />

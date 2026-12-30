@@ -46,7 +46,7 @@ export const getShopItem = (slug: string) => SHOP_ITEMS.find((item) => item.slug
 export const SHOP_GROUPS: Array<{ title: string; items: ShopItem[] }> = SHOP_ITEMS.reduce(
   (groups, item) => {
     const last = groups[groups.length - 1];
-    if (last && last.group === item.group) last.items.push(item);
+    if (last && last.title === item.group) last.items.push(item);
     else groups.push({ title: item.group, items: [item] });
     return groups;
   },
